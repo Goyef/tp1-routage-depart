@@ -1,3 +1,5 @@
+from django.http import HttpResponse
 from django.shortcuts import render
 
-# Create your views here.
+def etat(request):
+    return HttpResponse("OK", content_type="text/plain")

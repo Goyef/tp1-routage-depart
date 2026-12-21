@@ -29,18 +29,52 @@ MATERIELS = [
 
 def chercher(reference: str) -> Materiel:
     """Le matériel qui porte cette référence, ou MaterielIntrouvable."""
-    raise NotImplementedError
+    for materiel in MATERIELS:
+        if materiel.reference == reference:
+            return materiel
 
+    raise MaterielIntrouvable(reference)
+
+def chercherNom(nom: str) -> Materiel:
+    """Le matériel qui porte ce nom, ou MaterielIntrouvable."""
+    for materiel in MATERIELS:
+        if materiel.nom == nom:
+            return materiel
+
+    raise MaterielIntrouvable(nom)
+
+def chercherCategorie(categorie: str) -> Materiel:
+    """Le matériel qui porte ce nom, ou MaterielIntrouvable."""
+    for materiel in MATERIELS:
+        if materiel.categorie == categorie:
+            return materiel
+
+    raise MaterielIntrouvable(categorie)
 
 def filtrer(*, texte: str = "", categorie: str = "") -> list[Materiel]:
+    
     """Les matériels qui satisfont tous les critères donnés.
-
+ 
     Le texte est cherché dans le nom et dans la référence, sans tenir compte des
     majuscules ni des espaces autour. Un critère vide est ignoré.
     """
-    raise NotImplementedError
+    rep : list[Materiel]  = []
+    for materiel in MATERIELS:
+        if texte and texte.lower().strip() not in materiel.nom.lower() and texte.lower().strip() not in materiel.reference.lower():
+            if categorie and categorie != materiel.categorie:
+                rep.append(materiel)
+    return rep
+ 
+
 
 
 def compter_par_categorie() -> dict[str, int]:
     """Nombre de matériels de chaque catégorie, par ordre alphabétique."""
-    raise NotImplementedError
+    comptes = {}
+
+    for materiel in MATERIELS:
+        categorie = materiel.categorie
+        comptes[categorie] = comptes.get(categorie, 0) + 1
+        
+
+    return dict(sorted(comptes.items()))
